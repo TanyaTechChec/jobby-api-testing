@@ -1,0 +1,9 @@
+{
+  "id": "manual-env-id",
+  "name": "Jobby Local",
+  "values": [
+    { "key": "base_url", "value": "https://api.jobby.ai", "enabled": true },
+    { "key": "token", "value": "", "enabled": true },
+    { "key": "user_id", "value": "", "enabled": true }
+  ]
+}

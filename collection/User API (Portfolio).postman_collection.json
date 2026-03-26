@@ -1,0 +1,231 @@
+{
+  "info": {
+    "_postman_id": "de8e8184-429c-47e7-aac7-1e7d708f8d1b",
+    "name": "User API (Portfolio)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "34038045"
+  },
+  "item": [
+    {
+      "name": "Register User",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 200 or 201\", function () {\r",
+              "    pm.expect(pm.response.code).to.be.oneOf([200, 201]);\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"email\": \"tatianatest+668@bk.ru\",\r\n  \"password\": \"123456\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/api/users/create_user/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "users",
+            "create_user",
+            ""
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Заполнение профиля",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Profile updated successfully\", function () {\r",
+              "    pm.response.to.have.status(200);\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxODA0NzUzMzY0LCJpYXQiOjE3NzQ1MTMzNjQsImp0aSI6IjIyZDAxMzAwNTdmMjQ5YzU4MDBhMjkwMGNjNjEzYzQwIiwidXNlcl9pZCI6Mjc3MjR9.c4c7jTVkI0L18dOIsT9U3aTyGo2q256pBathOhMvq5A",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"user_name\": \"Татьяна\",\r\n  \"user_surname\": \"Астахова\",\r\n  \"phone_number\": 79698698679,\r\n  \"user_area\": 4742\r\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/api/users/welcome_user_1/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "users",
+            "welcome_user_1",
+            ""
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Редактирование профиля",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 200 or 201\", function () {\r",
+              "    pm.expect(pm.response.code).to.be.oneOf([200, 201]);\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Response has updated user_name\", function () {\r",
+              "    const jsonData = pm.response.json();\r",
+              "    pm.expect(jsonData.user_name).to.eql(\"Татьяна\");\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Response has socials object\", function () {\r",
+              "    const jsonData = pm.response.json();\r",
+              "    pm.expect(jsonData).to.have.property(\"socials\");\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxODA0NzUzMzY0LCJpYXQiOjE3NzQ1MTMzNjQsImp0aSI6IjIyZDAxMzAwNTdmMjQ5YzU4MDBhMjkwMGNjNjEzYzQwIiwidXNlcl9pZCI6Mjc3MjR9.c4c7jTVkI0L18dOIsT9U3aTyGo2q256pBathOhMvq5A",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"user_name\": \"Татьяна\",\r\n  \"user_surname\": \"Иванова\",\r\n  \"email\": \"tatiana@example.com\",\r\n  \"phone_number\": \"79161234567\",\r\n  \"user_area\": 1,\r\n  \"sex\": \"female\",\r\n  \"about\": \"Я студентка, увлекаюсь QA и тестированием API\",\r\n  \"socials\": {\r\n    \"vk_link\": \"https://vk.com/tatiana\",\r\n    \"inst_link\": \"https://instagram.com/tatiana\",\r\n    \"twitter_link\": \"https://twitter.com/tatiana\",\r\n    \"tiktok_link\": \"https://tiktok.com/@tatiana\",\r\n    \"telegram_name\": \"tatiana_qa\"\r\n  },\r\n  \"achievements\": \"Пройден курс QA Junior\",\r\n  \"volunteering\": [\r\n    {\r\n      \"company_name\": \"Tech Volunteers\",\r\n      \"description\": \"Помощь в организации мероприятий\",\r\n      \"start_date\": \"2022-01-01\",\r\n      \"finish_date\": \"2022-06-01\",\r\n      \"user_role\": \"Coordinator\"\r\n    }\r\n  ],\r\n  \"activities\": [\r\n    {\r\n      \"activity\": \"Хакатон\",\r\n      \"activity_year\": 2023,\r\n      \"activity_month\": 5,\r\n      \"description\": \"Участие в IT-хакатоне\"\r\n    }\r\n  ]\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/api/users/student_profile/326099/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "users",
+            "student_profile",
+            "326099",
+            ""
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Удаление профиля",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {\r",
+              "    pm.expect(pm.response.code).to.eql(200);\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Profile deleted successfully\", function () {\r",
+              "    const jsonData = pm.response.json();\r",
+              "    pm.expect(jsonData.success).to.eql(true);\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxODA0NzUzMzY0LCJpYXQiOjE3NzQ1MTMzNjQsImp0aSI6IjIyZDAxMzAwNTdmMjQ5YzU4MDBhMjkwMGNjNjEzYzQwIiwidXNlcl9pZCI6Mjc3MjR9.c4c7jTVkI0L18dOIsT9U3aTyGo2q256pBathOhMvq5A",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/api/users/student_profile/delete_profile/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "users",
+            "student_profile",
+            "delete_profile",
+            ""
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}
